@@ -1,0 +1,171 @@
+{{ define "main" }}
+  {{ with .Params.hero }}
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>{{ .eyebrow }}</p>
+          <h1>{{ .title }}</h1>
+          <p class="hero-summary">{{ .summary }}</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#courses">{{ .primaryText }} <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="#path">{{ .secondaryText }} <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-note">
+            <span class="note-spark" aria-hidden="true"></span>
+            <span>学会思考，掌握方法，动手创造</span>
+          </div>
+        </div>
+        <div class="hero-art" role="img" aria-label="AI 能力学习路径示意图">
+          <svg class="schematic" viewBox="0 0 520 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- 图框与裁切标记 -->
+            <rect x="28" y="56" width="464" height="352" stroke="#c9ced3" stroke-width="1"/>
+            <path d="M28 44v12M28 44h12M492 44v12M492 44h-12M28 420v-12M28 420h12M492 420v-12M492 420h-12" stroke="#808080" stroke-width="1"/>
+            <!-- 顶部尺寸线 -->
+            <path d="M28 28h464M28 22v12M492 22v12" stroke="#808080" stroke-width="1"/>
+            <text x="260" y="20" text-anchor="middle" fill="#808080" font-family="'JetBrains Mono',monospace" font-size="10" letter-spacing="1.5">FIG. 01 — LEARNING PATH</text>
+            <!-- 左侧尺寸线 -->
+            <path d="M12 56v352M6 56h12M6 408h12" stroke="#808080" stroke-width="1"/>
+            <text x="8" y="238" text-anchor="middle" fill="#808080" font-family="'JetBrains Mono',monospace" font-size="9" transform="rotate(-90 8 238)">SCALE 1:1</text>
+            <!-- 房间 01 -->
+            <rect x="60" y="92" width="136" height="92" fill="#eef4fa" stroke="#5b9bd5" stroke-width="1"/>
+            <text x="76" y="122" fill="#4a90e2" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="700">01</text>
+            <text x="76" y="148" fill="#222222" font-family="'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700">理解 AI</text>
+            <text x="76" y="170" fill="#808080" font-family="'Helvetica Neue',Arial,sans-serif" font-size="10">认知 · 边界</text>
+            <!-- 房间 02 -->
+            <rect x="192" y="176" width="136" height="92" fill="#eef4fa" stroke="#5b9bd5" stroke-width="1"/>
+            <text x="208" y="206" fill="#4a90e2" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="700">02</text>
+            <text x="208" y="232" fill="#222222" font-family="'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700">用好 AI</text>
+            <text x="208" y="254" fill="#808080" font-family="'Helvetica Neue',Arial,sans-serif" font-size="10">方法 · 工作流</text>
+            <!-- 房间 03 -->
+            <rect x="324" y="260" width="136" height="92" fill="#eef4fa" stroke="#5b9bd5" stroke-width="1"/>
+            <text x="340" y="290" fill="#4a90e2" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="700">03</text>
+            <text x="340" y="316" fill="#222222" font-family="'Helvetica Neue',Arial,sans-serif" font-size="15" font-weight="700">创造 AI</text>
+            <text x="340" y="338" fill="#808080" font-family="'Helvetica Neue',Arial,sans-serif" font-size="10">应用 · 智能体</text>
+            <!-- 虚线动线 -->
+            <path d="M196 152h32v40M328 236h32v40" stroke="#4a90e2" stroke-width="1" stroke-dasharray="5 4"/>
+            <path d="M222 186l6 6-6 6M354 270l6 6-6 6" stroke="#4a90e2" stroke-width="1"/>
+            <!-- 中心圆（剖面符号） -->
+            <circle cx="260" cy="120" r="26" stroke="#5b9bd5" stroke-width="1"/>
+            <circle cx="260" cy="120" r="18" stroke="#c9ced3" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="260" y="117" text-anchor="middle" fill="#222222" font-family="'JetBrains Mono',monospace" font-size="11" font-weight="700">AI+YOU</text>
+            <text x="260" y="131" text-anchor="middle" fill="#808080" font-family="'JetBrains Mono',monospace" font-size="7">CORE</text>
+            <!-- 底部标注 -->
+            <text x="60" y="392" fill="#808080" font-family="'JetBrains Mono',monospace" font-size="9" letter-spacing="1">DWG. SUDA-AI / LEARN · BUILD · GROW</text>
+            <!-- 指北针 -->
+            <path d="M456 76v28M456 76l-6 10M456 76l6 10" stroke="#808080" stroke-width="1"/>
+            <text x="456" y="118" text-anchor="middle" fill="#808080" font-family="'JetBrains Mono',monospace" font-size="8">N</text>
+          </svg>
+        </div>
+      </div>
+      <div class="container hero-bottom">
+        <span>面向真实问题</span><span class="bottom-divider"></span>
+        <span>循序渐进的学习路径</span><span class="bottom-divider"></span>
+        <span>从理解到动手实践</span>
+      </div>
+    </section>
+  {{ end }}
+
+  <section class="section intro-section" id="about">
+    <div class="container intro-grid">
+      <div>
+        <p class="section-label"><span>01</span> WHY AI ABILITY</p>
+        <h2>AI 时代，<br><span class="text-accent">能力比工具更重要。</span></h2>
+      </div>
+      <div class="intro-content">
+        <p class="intro-lead">工具会不断变化，真正值得投入的是你理解问题、与 AI 协作并创造价值的能力。</p>
+        <div class="principle-list">
+          {{ range .Params.principles }}
+            <article class="principle-item">
+              <span class="item-number">{{ .number }}</span>
+              <div>
+                <h3>{{ .title }}</h3>
+                <p>{{ .description }}</p>
+              </div>
+              <span class="item-arrow" aria-hidden="true">↗</span>
+            </article>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section courses-section" id="courses">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="section-label"><span>02</span> LEARNING PROGRAMS</p>
+          <h2>找到你的 <span class="text-accent">AI 起点</span></h2>
+        </div>
+        <p class="section-description">从基础认知到应用实践，按自己的目标选择学习方向，逐步构建完整的 AI 能力。</p>
+      </div>
+      <div class="course-grid">
+        {{ range .Params.courses }}
+          <article class="course-card">
+            <div class="course-card-top">
+              <span class="course-number">{{ .number }}</span>
+              <span class="course-category">{{ .category }}</span>
+            </div>
+            <div class="course-card-body">
+              <h3>{{ .title }}</h3>
+              <p>{{ .description }}</p>
+            </div>
+            <div class="tag-list">
+              {{ range .tags }}<span>{{ . }}</span>{{ end }}
+            </div>
+            <a class="course-link" href="#path" aria-label="查看{{ .title }}对应的学习路径">了解学习路径 <span aria-hidden="true">↗</span></a>
+          </article>
+        {{ end }}
+      </div>
+      <p class="content-note">以上为课程方向初版示意，具体课程内容与安排可按实际计划调整。</p>
+    </div>
+  </section>
+
+  <section class="path-section" id="path">
+    <div class="container path-grid">
+      <div class="path-intro">
+        <p class="section-label section-label-light"><span>03</span> YOUR LEARNING PATH</p>
+        <h2>一步一步，<br>把能力变成<span class="text-lime">行动。</span></h2>
+        <p>不追逐工具清单，从真实需求出发，完成从认知、实践到创造的进阶。</p>
+        <a class="button button-outline" href="#audience">看看是否适合你 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="path-steps">
+        {{ range .Params.learningPath }}
+          <article class="path-step">
+            <span class="step-number">{{ .step }}</span>
+            <div class="step-content">
+              <h3>{{ .title }}</h3>
+              <p>{{ .description }}</p>
+            </div>
+            <span class="step-marker" aria-hidden="true"></span>
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <section class="section audience-section" id="audience">
+    <div class="container audience-grid">
+      <div>
+        <p class="section-label"><span>04</span> MADE FOR YOU</p>
+        <h2>无论你从哪里开始，<br><span class="text-accent">都可以向前一步。</span></h2>
+      </div>
+      <div class="audience-list">
+        {{ range .Params.audiences }}
+          <div class="audience-item"><span aria-hidden="true">+</span>{{ . }}</div>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+
+  <section class="closing-section">
+    <div class="container closing-inner">
+      <div>
+        <p class="section-label section-label-light"><span>START HERE</span></p>
+        <h2>下一项重要能力，<br>从现在开始。</h2>
+      </div>
+      <a class="button button-lime" href="#courses">探索课程方向 <span aria-hidden="true">↗</span></a>
+      <span class="closing-decoration" aria-hidden="true">A<span>I</span></span>
+    </div>
+  </section>
+{{ end }}

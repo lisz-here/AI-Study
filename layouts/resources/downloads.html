@@ -1,0 +1,87 @@
+{{ define "main" }}
+  {{ $root := "static/downloads" }}
+  <section class="section page-section">
+    <div class="container narrow">
+      <header class="page-header">
+        {{ with .Parent }}
+          <a class="breadcrumb" href="{{ .RelPermalink }}">← {{ .Title }}</a>
+        {{ end }}
+        <h1>{{ .Title }}</h1>
+        {{ with .Description }}<p class="page-lead">{{ . }}</p>{{ end }}
+      </header>
+
+      <div class="page-content">
+        {{ .Content }}
+      </div>
+
+      {{ $entries := slice }}
+      {{ with os.ReadDir $root }}
+        {{ $entries = . }}
+      {{ end }}
+
+      {{ $files := slice }}
+      {{ $dirs := slice }}
+        {{ range $entries }}
+          {{ $name := .Name }}
+          {{ if and (ne $name ".gitkeep") (ne $name ".DS_Store") (ne $name "README.md") }}
+            {{ if .IsDir }}
+              {{ $dirs = $dirs | append . }}
+            {{ else }}
+              {{ $files = $files | append . }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+
+      {{ if and (eq (len $files) 0) (eq (len $dirs) 0) }}
+        <div class="download-empty">
+          <p>暂无下载文件。</p>
+          <p class="content-note">将文件放入 <code>static/downloads/</code> 后刷新本页即可看到。</p>
+        </div>
+      {{ else }}
+        {{ if $files }}
+          <div class="download-group">
+            <h2 class="download-group-title">文件</h2>
+            <div class="download-list">
+              {{ range $files }}
+                {{ partial "download-item" (dict "entry" . "base" "/downloads/") }}
+              {{ end }}
+            </div>
+          </div>
+        {{ end }}
+
+        {{ range $dirs }}
+          {{ $dir := . }}
+          {{ $children := slice }}
+          {{ with os.ReadDir (printf "%s/%s" $root $dir.Name) }}
+            {{ range . }}
+              {{ if and (not .IsDir) (ne .Name ".gitkeep") (ne .Name ".DS_Store") }}
+                {{ $children = $children | append . }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+          {{ if $children }}
+            <div class="download-group">
+              <h2 class="download-group-title">
+                <span class="download-dir">{{ $dir.Name }}</span>
+              </h2>
+              <div class="download-list">
+                {{ range $children }}
+                  {{ partial "download-item" (dict "entry" . "base" (printf "/downloads/%s/" $dir.Name)) }}
+                {{ end }}
+              </div>
+            </div>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+
+      <nav class="page-nav" aria-label="资料页导航">
+        {{ with .Parent }}
+          <a class="prev" href="{{ .RelPermalink }}">
+            <span class="page-nav-label">返回</span>
+            <span class="page-nav-title">{{ .Title }}</span>
+          </a>
+        {{ end }}
+      </nav>
+    </div>
+  </section>
+{{ end }}

@@ -1,0 +1,13 @@
+{
+  "name": "苏大夜校AI能力拓展",
+  "short_name": "苏大夜校",
+  "description": "从理解 AI 到用 AI 解决真实问题，建立面向未来的 AI 能力。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f9f9f9",
+  "theme_color": "#f9f9f9",
+  "icons": [
+    { "src": "/favicon-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/favicon-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

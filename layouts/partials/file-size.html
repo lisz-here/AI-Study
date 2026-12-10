@@ -1,0 +1,8 @@
+{{- $bytes := . -}}
+{{- if ge $bytes 1048576 -}}
+  {{- div $bytes 1048576 | math.Round }}&nbsp;MB
+{{- else if ge $bytes 1024 -}}
+  {{- div $bytes 1024 | math.Round }}&nbsp;KB
+{{- else -}}
+  {{- $bytes }}&nbsp;B
+{{- end -}}

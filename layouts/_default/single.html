@@ -1,0 +1,39 @@
+{{ define "main" }}
+  <article class="section page-section">
+    <div class="container narrow">
+      <header class="page-header">
+        {{ with .Parent }}
+          <a class="breadcrumb" href="{{ .RelPermalink }}">← {{ .Title }}</a>
+        {{ end }}
+        <h1>{{ .Title }}</h1>
+        {{ with .Description }}<p class="page-lead">{{ . }}</p>{{ end }}
+        {{ if .Params.level }}
+          <div class="meta-row">
+            {{ with .Params.category }}<span class="meta-chip">{{ . }}</span>{{ end }}
+            {{ with .Params.level }}<span class="meta-chip">{{ . }}</span>{{ end }}
+            {{ with .Params.duration }}<span class="meta-chip">{{ . }}</span>{{ end }}
+          </div>
+        {{ end }}
+      </header>
+
+      <div class="page-content">
+        {{ .Content }}
+      </div>
+
+      {{ $sections := where .Site.RegularPages "Section" .Section }}
+      {{ $siblings := .Parent.Pages.ByWeight }}
+      {{ if and $siblings (gt (len $siblings) 1) }}
+        <nav class="page-nav" aria-label="本课程小节">
+          {{ range $siblings }}
+            {{ if ne . $ }}
+              <a class="{{ if gt .Weight $.Weight }}next{{ else }}prev{{ end }}" href="{{ .RelPermalink }}">
+                <span class="page-nav-label">{{ if gt .Weight $.Weight }}下一节{{ else }}上一节{{ end }}</span>
+                <span class="page-nav-title">{{ .Title }}</span>
+              </a>
+            {{ end }}
+          {{ end }}
+        </nav>
+      {{ end }}
+    </div>
+  </article>
+{{ end }}

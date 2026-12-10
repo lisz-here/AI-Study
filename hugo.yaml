@@ -1,0 +1,8 @@
+baseURL: https://lab.playplayai.online
+locale: zh-cn
+title: 苏大夜校AI能力拓展
+enableRobotsTXT: true
+
+params:
+  description: 帮助你从理解 AI 到用 AI 解决真实问题，建立面向未来的 AI 能力。
+  tagline: 让 AI 能力，成为你的未来优势。

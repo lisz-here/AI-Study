@@ -1,0 +1,14 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: hugo-site
+    restart: unless-stopped
+    volumes:
+      - /root/workspace/public:/usr/share/nginx/html:ro
+    networks:
+      - npm_network
+
+networks:
+  npm_network:
+    external: true
+    name: nginx-proxy-manager_default

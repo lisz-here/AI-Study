@@ -1,0 +1,32 @@
+{{ define "main" }}
+  <section class="hero notfound-hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container notfound-grid">
+      <div class="notfound-code" aria-hidden="true">404</div>
+      <div class="notfound-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> LOST IN SPACE</p>
+        <h1>这个页面<br><span class="text-lime">走丢了。</span></h1>
+        <p class="hero-summary">你要找的内容可能已被移动或删除，回到课程首页继续你的 AI 学习之旅。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="{{ site.Home.RelPermalink }}">回到首页 <span aria-hidden="true">↗</span></a>
+          {{ with site.GetPage "/courses" }}
+            <a class="button button-quiet" href="{{ .RelPermalink }}">浏览课程 <span aria-hidden="true">→</span></a>
+          {{ end }}
+        </div>
+      </div>
+      <div class="notfound-art" aria-hidden="true">
+        <svg class="schematic" viewBox="0 0 380 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="40" width="332" height="272" stroke="#c9ced3" stroke-width="1"/>
+          <path d="M24 28v12M24 28h12M356 28v12M356 28h-12M24 324v-12M24 324h12M356 324v-12M356 324h-12" stroke="#808080" stroke-width="1"/>
+          <path d="M24 16h332M24 10v12M356 10v12" stroke="#808080" stroke-width="1"/>
+          <text x="190" y="8" text-anchor="middle" fill="#808080" font-family="'JetBrains Mono',monospace" font-size="9" letter-spacing="1.5">FIG. 404 — PAGE NOT FOUND</text>
+          <!-- 未闭合的房间轮廓（走失的页面） -->
+          <rect x="72" y="112" width="236" height="140" stroke="#5b9bd5" stroke-width="1" stroke-dasharray="6 5"/>
+          <text x="190" y="172" text-anchor="middle" fill="#4a90e2" font-family="'JetBrains Mono',monospace" font-size="34" font-weight="700">404</text>
+          <text x="190" y="200" text-anchor="middle" fill="#808080" font-family="'JetBrains Mono',monospace" font-size="9" letter-spacing="2">UNIT MISSING</text>
+          <text x="190" y="292" text-anchor="middle" fill="#808080" font-family="'JetBrains Mono',monospace" font-size="9">DWG. SUDA-AI / REV. 404</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+{{ end }}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ .Description | default site.Params.description }}">
+    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+    <link rel="stylesheet" href="{{ printf "css/main.css?v=%s" (substr (md5 (readFile "static/css/main.css")) 0 8) | relURL }}">
+    <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
+    <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+    <meta name="theme-color" content="#f9f9f9">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.Title }}">
+    <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+    <meta property="og:description" content="{{ .Description | default site.Params.description }}">
+    <meta property="og:image" content="{{ "og-image.png" | absURL }}">
+    <meta name="twitter:card" content="summary_large_image">
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} 首页">
+          <span class="brand-mark" aria-hidden="true">{{ substr site.Title 0 1 }}</span>
+          <span class="brand-name">{{ site.Title }}</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="{{ with site.GetPage "/courses" }}{{ .RelPermalink }}{{ else }}{{ site.Home.RelPermalink }}#courses{{ end }}">课程</a>
+          <a href="{{ with site.GetPage "/resources" }}{{ .RelPermalink }}{{ else }}{{ site.Home.RelPermalink }}#about{{ end }}">资料</a>
+          <a href="{{ site.Home.RelPermalink }}#path">学习路径</a>
+          <a href="{{ site.Home.RelPermalink }}#about">关于我们</a>
+        </nav>
+        <a class="header-cta" href="{{ with site.GetPage "/courses" }}{{ .RelPermalink }}{{ else }}{{ site.Home.RelPermalink }}#courses{{ end }}">开始探索 <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <main>
+      {{ block "main" . }}{{ end }}
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="brand footer-brand" href="{{ site.Home.RelPermalink }}">
+          <span class="brand-mark" aria-hidden="true">{{ substr site.Title 0 1 }}</span>
+          <span class="brand-name">{{ site.Title }}</span>
+        </a>
+        <p>{{ site.Params.tagline | default "让 AI 能力，成为你的未来优势。" }}</p>
+        <span class="copyright">&copy; {{ now.Year }} {{ site.Title }}</span>
+      </div>
+    </footer>
+  </body>
+</html>

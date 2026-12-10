@@ -1,0 +1,25 @@
+{{- $entry := .entry -}}
+{{- $base := .base -}}
+{{- $name := $entry.Name -}}
+{{- $ext := $name | replaceRE `.*\.` "" | lower -}}
+{{- if eq $ext $name }}{{ $ext = "" }}{{ end -}}
+{{- $size := 0 -}}
+{{- with $entry.Size }}{{ $size = . }}{{ end -}}
+<a class="download-item" href="{{ printf "%s%s" $base $name | relURL }}" download>
+  <span class="download-icon" data-ext="{{ $ext }}" aria-hidden="true">
+    {{- if eq $ext "pdf" }}PDF
+    {{- else if in (slice "zip" "tar" "gz" "tgz" "7z" "rar") $ext }}ZIP
+    {{- else if in (slice "py" "ipynb" "js" "ts" "go" "java" "c" "cpp" "sh") $ext }}CODE
+    {{- else if in (slice "csv" "tsv" "json" "xlsx" "xls" "parquet") $ext }}DATA
+    {{- else if in (slice "png" "jpg" "jpeg" "gif" "webp" "svg") $ext }}IMG
+    {{- else if in (slice "md" "txt" "docx" "doc") $ext }}DOC
+    {{- else if $ext }}{{ $ext | upper }}
+    {{- else }}FILE
+    {{- end -}}
+  </span>
+  <span class="download-meta">
+    <span class="download-name">{{ $name }}</span>
+    <span class="download-size">{{ partial "file-size" $size }}</span>
+  </span>
+  <span class="download-cta" aria-hidden="true">下载 ↓</span>
+</a>
