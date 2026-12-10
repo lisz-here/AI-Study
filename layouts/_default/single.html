@@ -1,6 +1,6 @@
 {{ define "main" }}
   <article class="section page-section">
-    <div class="container narrow">
+    <div class="container course-detail">
       <header class="page-header">
         {{ with .Parent }}
           <a class="breadcrumb" href="{{ .RelPermalink }}">← {{ .Title }}</a>
@@ -16,13 +16,14 @@
         {{ end }}
       </header>
 
-      <div class="page-content">
-        {{ .Content }}
+      <div class="detail-grid">
+        <div class="page-content">{{ .Content }}</div>
+        {{ if .TableOfContents }}<aside class="detail-sidebar" aria-label="本页章节"><p class="detail-sidebar-label">本页目录</p>{{ .TableOfContents }}<a class="detail-back" href="{{ .Parent.RelPermalink }}">← 返回{{ .Parent.Title }}</a></aside>{{ end }}
       </div>
 
       {{ $sections := where .Site.RegularPages "Section" .Section }}
       {{ $siblings := .Parent.Pages.ByWeight }}
-      {{ if and $siblings (gt (len $siblings) 1) }}
+      {{ if and (ne .Parent.RelPermalink "/courses/") $siblings (gt (len $siblings) 1) }}
         <nav class="page-nav" aria-label="本课程小节">
           {{ range $siblings }}
             {{ if ne . $ }}

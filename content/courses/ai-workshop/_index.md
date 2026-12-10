@@ -1,4 +1,7 @@
 ---
+draft: true
+cascade:
+  draft: true
 title: AI工作空间实践
 weight: 20
 description: 通过动手工作坊，把 AI 用进真实任务：提示词、工作流与小应用。

@@ -1,4 +1,7 @@
 ---
+draft: true
+cascade:
+  draft: true
 title: Python，从零开始
 weight: 10
 description: 从零开始学习 Python，完成环境搭建、基础语法与实战作业。

@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#d3f36b"/>
-  <text x="32" y="45" text-anchor="middle" dominant-baseline="middle"
-        font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, sans-serif"
-        font-size="38" font-weight="800" letter-spacing="-2" fill="#17211d">苏</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#852c3b"/><circle cx="32" cy="32" r="27" fill="none" stroke="#f8f6f1"/><text x="32" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#f8f6f1">AI</text></svg>

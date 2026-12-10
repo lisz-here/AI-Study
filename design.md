@@ -117,3 +117,9 @@ Base corner radius: 8px. See rounded tokens in front matter for the full scale.
 ## Use Case
 
 Landing pages, Websites modernas
+
+## Campus theme update (2026-12-10)
+
+The active theme is defined in `static/css/campus.css`, loaded after the original stylesheet. It uses university-inspired burgundy (#852C3B), warm paper (#F8F6F1), dark ink (#292824), Chinese serif display headings and sans-serif body text. Campus photography is attributed in the hero and documented in README.md.
+
+The homepage prioritizes the course catalog, with a full-width foundations course and paired cards for the remaining courses. Progressive enhancement enables stage filters; without JavaScript all courses remain visible. Detail pages provide a sticky desktop contents sidebar and an inline mobile contents section. Search retains native dialog focus and keyboard behavior.

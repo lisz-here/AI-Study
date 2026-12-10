@@ -903,3 +903,59 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
     transition-duration: .01ms !important;
   }
 }
+
+/* ---------- 站内搜索 ---------- */
+.search-trigger, .search-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.search-trigger[hidden] { display: none; }
+.search-trigger:hover, .search-close:hover { background: var(--fill-soft); }
+.search-trigger:focus-visible, .search-close:focus-visible, .search-input:focus-visible {
+  outline: 2px solid var(--drafting);
+  outline-offset: 3px;
+}
+.search-dialog {
+  width: min(680px, calc(100% - 32px));
+  max-height: 80vh;
+  max-height: 80dvh;
+  margin: 10vh auto;
+  padding: 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+.search-dialog::backdrop { background: rgba(34, 34, 34, .4); }
+body:has(.search-dialog[open]) { overflow: hidden; }
+.search-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.search-heading h2 { margin: 0; font-size: 21px; }
+.search-close { flex-shrink: 0; }
+.search-close span { color: var(--pencil); font-family: var(--font-mono); font-size: 11px; }
+.search-label { display: block; margin-bottom: 8px; font-size: 13px; }
+.search-input { width: 100%; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); font: inherit; }
+.search-status { margin: 14px 0; color: #62676d; font-size: 13px; }
+.search-results { margin: 0; padding: 0; list-style: none; }
+.search-results li { border-top: 1px solid var(--line); }
+.search-results a { display: block; padding: 18px 8px; text-decoration: none; overflow-wrap: anywhere; }
+.search-results a:hover, .search-results a:focus-visible { background: var(--fill-soft); }
+.search-results h3 { margin: 6px 0 8px; font-size: 17px; }
+.search-results p { margin: 0; color: #62676d; font-size: 13px; line-height: 1.8; }
+.search-result-type { color: var(--drafting); font-size: 11px; }
+@media (max-width: 960px) { .site-nav { gap: 16px; } }
+@media (max-width: 640px) {
+  .search-trigger { font-size: 11px; padding: 5px 7px; }
+  .search-dialog { padding: 20px; }
+  .search-heading h2 { font-size: 18px; }
+}

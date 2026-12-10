@@ -1,0 +1,10 @@
+<dialog class="search-dialog" id="site-search" aria-labelledby="search-title" data-index="{{ "index.json" | relURL }}">
+  <div class="search-heading">
+    <h2 id="search-title">搜索课程与资料</h2>
+    <button class="search-close" type="button" aria-label="关闭搜索">关闭 <span aria-hidden="true">Esc</span></button>
+  </div>
+  <label class="search-label" for="search-query">输入关键词</label>
+  <input id="search-query" class="search-input" type="search" placeholder="试试：Agent、短视频、微调" autocomplete="off" maxlength="160" aria-controls="search-results" aria-describedby="search-status">
+  <p class="search-status" id="search-status" role="status" aria-live="polite">搜索课程标题、大纲和资料正文，可用空格组合多个关键词。</p>
+  <ul class="search-results" id="search-results" aria-label="搜索结果"></ul>
+</dialog>

@@ -1,11 +1,12 @@
 ---
-title: 苏大夜校AI培训拓展
-description: 从理解 AI 到用 AI 解决真实问题，建立面向未来的 AI 能力。
+title: 苏大夜校AI能力拓展
+description: 七门 AI 课程，覆盖基础认知、工具应用、Agent 与软件开发、模型构建及训练。
 hero:
-  eyebrow: AI 能力成长平台
-  title: 让 AI 成为你的能力，而不只是一个工具。
-  summary: 从理解 AI、掌握方法，到把想法做成真实应用。用清晰的学习路径和动手实践，建立可以持续进阶的 AI 能力。
-  primaryText: 探索课程方向
+  eyebrow: 苏大夜校 · AI 能力拓展
+  title: 从认识 AI，
+  titleAccent: 亲手创造。
+  summary: 七门课程，从人工智能基础、办公与创作工具，到 AI Agent、软件开发和模型训练。按自己的基础与目标，选择适合的起点。
+  primaryText: 找到我的课程
   secondaryText: 查看学习路径
 principles:
   - number: 01
@@ -17,43 +18,22 @@ principles:
   - number: 03
     title: 从使用走向创造
     description: 把工具使用变成可复用的能力，逐步尝试自动化、AI 应用与智能体实践。
-courses:
-  - number: 01
-    category: AI 基础
-    title: AI 认知与提示词表达
-    description: 认识生成式 AI 的基本原理与边界，练习把模糊需求转化为清晰、可验证的指令。
-    tags:
-      - AI 基础
-      - 提示词
-      - 信息判断
-  - number: 02
-    category: 效率实践
-    title: AI 工作流与效率提升
-    description: 从资料整理、内容创作到日常任务，探索如何把 AI 融入完整工作流，而不止是单次对话。
-    tags:
-      - 工作流
-      - 自动化思维
-      - 实战练习
-  - number: 03
-    category: 应用创造
-    title: AI 应用与智能体实践
-    description: 从一个真实问题出发，了解 AI 应用的组成方式，逐步完成原型设计与效果验证。
-    tags:
-      - AI 应用
-      - 智能体
-      - 项目实践
 learningPath:
   - step: 01
-    title: 理解 AI
-    description: 建立基础认知，了解能力边界与使用原则。
+    title: 基础认知 · 课程 01
+    description: 从人工智能导论与基本知识起步，按青少年与成人基础分层，学习发展史、统计模型、大语言模型、Agent 与隐私安全。
   - step: 02
-    title: 用好 AI
-    description: 学会有效表达需求，把 AI 用进具体任务。
+    title: 工具应用 · 课程 02—03
+    description: 课程 02 通过八次岗位实践覆盖文档、表格、PPT、调研、短视频与自动化流程；课程 03 提供专题工具实操。
   - step: 03
-    title: 创造 AI
-    description: 设计工作流与应用原型，解决真实问题。
+    title: 应用开发 · 课程 04—05
+    description: 具备编程基础后，可选择课程 04，分阶段完成带工具、文件操作、会话与记忆的终端个人 Agent；也可选择课程 05，开展 Claude Code 软件项目实践。
+  - step: 04
+    title: 模型构建与训练 · 课程 06—07
+    description: 具备 Python、数学与深度学习基础后，先理解模型实现，再开展教学规模的预训练与微调实验。
 audiences:
-  - 想系统了解 AI、建立基础认知的学习者
-  - 希望提升学习与工作效率的职场人
-  - 想把创意转化为 AI 应用的实践者
+  - 青少年与成人入门者：课程 01 按年龄和基础分层，建立 AI 基础认知
+  - 办公与内容创作者：重点选择课程 02、03，练习工具与工作流
+  - 应用开发者：选择课程 04、05，完成 Agent 或软件项目
+  - 模型技术学习者：准备好编程与数学基础，再进阶课程 06、07
 ---
